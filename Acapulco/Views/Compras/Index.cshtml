@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Acapulco.Models.Compra>
+
+@{
+    ViewData["Title"] = "Mis compras";
+}
+
+<h1>Mis compras</h1>
+
+@if (!Model.Any())
+{
+    <p>Todavía no hiciste ninguna compra.</p>
+}
+
+@foreach (var compra in Model)
+{
+    <div class="card mb-3">
+        <div class="card-header">
+            Compra N° @compra.Id - @compra.Fecha.ToString("dd/MM/yyyy HH:mm")
+        </div>
+        <div class="card-body">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in compra.Items)
+                    {
+                        <tr>
+                            <td>@item.Producto.Nombre</td>
+                            <td>@item.Cantidad</td>
+                            <td>@item.PrecioUnitario.ToString("C0")</td>
+                            <td>@((item.Cantidad * item.PrecioUnitario).ToString("C0"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-end">
+            <strong>Total: @compra.Total.ToString("C0")</strong>
+        </div>
+    </div>
+}

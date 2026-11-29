@@ -6,6 +6,11 @@
 
 <h1>Administrar productos</h1>
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
 <p>
     <a asp-action="Create" class="btn btn-dark">Nuevo producto</a>
 </p>

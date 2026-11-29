@@ -125,8 +125,15 @@ namespace Acapulco.Controllers
             var producto = await _context.Productos.FindAsync(id);
             if (producto != null)
             {
-                _context.Productos.Remove(producto);
-                await _context.SaveChangesAsync();
+                try
+                {
+                    _context.Productos.Remove(producto);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateException)
+                {
+                    TempData["Error"] = "No se puede eliminar \"" + producto.Nombre + "\" porque ya fue comprado. Se conserva para el historial de compras.";
+                }
             }
 
             return RedirectToAction(nameof(Index));

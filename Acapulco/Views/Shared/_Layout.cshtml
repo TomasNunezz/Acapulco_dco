@@ -30,7 +30,20 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="AdminProductos" asp-action="Index">Administrar productos</a>
                             </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="AdminCompras" asp-action="Index">Historial de compras</a>
+                            </li>
                         }
+
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Compras" asp-action="Index">Mis compras</a>
+                            </li>
+                        }
+
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
