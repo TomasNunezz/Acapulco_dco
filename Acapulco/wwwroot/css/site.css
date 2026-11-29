@@ -20,3 +20,104 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+:root {
+    --crema: #f6f1ea;
+    --arena: #e9dfd1;
+    --cafe: #4a3b32;
+    --terracota: #a8643d;
+    --militar: #4b5320;
+}
+
+body {
+    background-color: var(--crema);
+    color: var(--cafe);
+}
+
+h1 {
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--militar);
+}
+
+.navbar {
+    background-color: var(--crema) !important;
+    border-bottom: 1px solid var(--arena) !important;
+}
+
+    .navbar .nav-link:hover {
+        color: var(--terracota) !important;
+    }
+
+.btn-dark {
+    background-color: var(--militar);
+    border-color: var(--militar);
+}
+
+    .btn-dark:hover {
+        background-color: var(--cafe);
+        border-color: var(--cafe);
+    }
+
+.producto-card {
+    background-color: #fffaf4;
+    border: 1px solid var(--arena);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .producto-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(74, 59, 50, 0.12);
+    }
+
+.producto-foto {
+    display: block;
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+}
+
+.categoria {
+    color: var(--militar);
+    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+}
+
+.precio {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.btn-outline-dark {
+    color: var(--militar);
+    border-color: var(--militar);
+}
+
+    .btn-outline-dark:hover {
+        background-color: var(--militar);
+        border-color: var(--militar);
+        color: #fff;
+    }
+
+.carrito-item,
+.resumen-card {
+    background-color: #fffaf4;
+    border: 1px solid var(--arena);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.carrito-foto {
+    width: 130px;
+    min-height: 130px;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+}
